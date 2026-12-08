@@ -13,6 +13,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const destRoot = resolve(root, 'cad-data')
 const marker = join(destRoot, 'fonts', 'fonts.json')
 const CDN = 'https://cdn.jsdelivr.net/gh/mlightcad/cad-data@main'
+const force = process.argv.includes('--force')
 
 const EXTRA_PATHS = [
   'templates/acad.dxf',
@@ -51,13 +52,14 @@ function cdnUrl(relPath) {
 }
 
 function tryGitSubmodule() {
+  // --remote: 拉 submodule 跟踪分支的最新 commit，而非父仓库固定的那个
   const result = spawnSync(
     'git',
-    ['submodule', 'update', '--init', '--recursive', '--', 'cad-data'],
+    ['submodule', 'update', '--init', '--recursive', '--remote', '--', 'cad-data'],
     { cwd: root, encoding: 'utf8', timeout: 120_000 }
   )
   if (result.status === 0 && alreadyPresent()) {
-    log('initialized git submodule cad-data')
+    log('initialized/updated git submodule cad-data')
     return true
   }
   if (result.stderr) {
@@ -103,9 +105,13 @@ async function downloadFromCdn() {
   await mapPool(EXTRA_PATHS, 3, download)
 }
 
-if (alreadyPresent()) {
-  log('cad-data already present, skipping')
+if (alreadyPresent() && !force) {
+  log('cad-data already present, skipping (use --force to re-sync)')
   process.exit(0)
+}
+
+if (force) {
+  log('--force: will re-sync cad-data from upstream')
 }
 
 if (tryGitSubmodule()) {

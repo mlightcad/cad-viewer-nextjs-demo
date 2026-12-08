@@ -6,6 +6,7 @@
     "postinstall": "node scripts/copy-workers.mjs && node scripts/sync-cad-data.mjs",
     "copy:workers": "node scripts/copy-workers.mjs",
     "sync:cad-data": "node scripts/sync-cad-data.mjs",
+    "sync:cad-data:force": "node scripts/sync-cad-data.mjs --force",
     "sync:local-mlightcad": "node scripts/sync-local-mlightcad.mjs",
     "predev": "node scripts/copy-workers.mjs && node scripts/sync-cad-data.mjs",
     "dev": "next dev",

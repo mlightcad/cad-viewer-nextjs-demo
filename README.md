@@ -74,6 +74,8 @@ Fonts, SHX files, DXF templates, and sample drawings come from the [`mlightcad/c
 
 If `git submodule update` cannot reach GitHub, `scripts/sync-cad-data.mjs` (run from `postinstall` / `pnpm sync:cad-data`) downloads the same tree from jsDelivr.
 
+`pnpm sync:cad-data` is **idempotent**: it skips when `cad-data/` already contains `fonts/fonts.json`. To refresh from upstream (e.g. after the cad-data repo publishes new fonts, templates, or samples), run **`pnpm sync:cad-data:force`** (or `pnpm sync:cad-data --force`). The forced path uses `git submodule update --remote` when git is available — so it tracks the latest `mlightcad/cad-data` branch instead of the commit pinned in `.gitmodules` — and falls back to a full jsDelivr re-download otherwise.
+
 ## Usage
 
 1. Drag/drop or choose a `.dwg` / `.dxf`, or click **Load sample drawing** (local `cad-data/data/canteen.dwg`).

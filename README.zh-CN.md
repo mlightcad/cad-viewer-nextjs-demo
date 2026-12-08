@@ -56,6 +56,8 @@ pnpm dev
 
 不把 `cad-data` 复制进 `public/`，避免再存一份约 46MB 的二进制。字体许可需自行购买（见 cad-data README）。无法访问 GitHub git 时，`pnpm sync:cad-data`（`postinstall` 也会调用）会从 jsDelivr 拉取同一套文件。
 
+`pnpm sync:cad-data` 是**幂等**的：`cad-data/fonts/fonts.json` 已存在时会直接跳过。想从上游刷新（比如 cad-data 仓库发布了新字体、模板或示例图纸），运行 **`pnpm sync:cad-data:force`**（或 `pnpm sync:cad-data --force`）。强制模式在 git 可用时用 `git submodule update --remote`，这样会追 `mlightcad/cad-data` 分支的最新 commit，而不是 `.gitmodules` 里 pin 死的那个；git 不通时回退到 jsDelivr 完整重下。
+
 本地检查（与 GitHub Actions CI 一致）：
 
 ```bash

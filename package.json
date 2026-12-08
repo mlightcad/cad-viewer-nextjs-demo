@@ -17,13 +17,13 @@
   },
   "dependencies": {
     "@libsql/client": "^0.18.0",
-    "@mlightcad/cad-html-exporter": "1.8.3",
-    "@mlightcad/cad-pdf-exporter": "1.8.3",
-    "@mlightcad/cad-simple-viewer": "1.8.3",
-    "@mlightcad/data-model": "1.16.16",
-    "@mlightcad/libredwg-converter": "3.16.16",
-    "@mlightcad/mtext-renderer": "0.13.13",
-    "@mlightcad/three-renderer": "1.8.3",
+    "@mlightcad/cad-html-exporter": "1.8.4",
+    "@mlightcad/cad-pdf-exporter": "1.8.4",
+    "@mlightcad/cad-simple-viewer": "1.8.4",
+    "@mlightcad/data-model": "1.16.17",
+    "@mlightcad/libredwg-converter": "3.16.17",
+    "@mlightcad/mtext-renderer": "0.13.14",
+    "@mlightcad/three-renderer": "1.8.4",
     "drizzle-orm": "^0.45.2",
     "lodash-es": "^4.17.21",
     "nanoid": "^6.0.1",
@@ -33,7 +33,7 @@
     "three": "^0.186.1"
   },
   "optionalDependencies": {
-    "@mlightcad/dwg-converter": "https://npm.pkg.github.com/download/@mlightcad/dwg-converter/1.16.16/882082bc2806d69cdb3700c268f4b4efc9a6c306"
+    "@mlightcad/dwg-converter": "https://npm.pkg.github.com/download/@mlightcad/dwg-converter/1.16.17/872c21bd466eb2d40b5ca855dfc4cebe978d353a"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",

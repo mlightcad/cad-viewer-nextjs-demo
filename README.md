@@ -74,7 +74,7 @@ Fonts, SHX files, DXF templates, and sample drawings come from the [`mlightcad/c
 
 If `git submodule update` cannot reach GitHub, `scripts/sync-cad-data.mjs` (run from `postinstall` / `pnpm sync:cad-data`) downloads the same tree from jsDelivr.
 
-`pnpm sync:cad-data` is **idempotent**: it skips when `cad-data/` already contains `fonts/fonts.json`. To refresh from upstream (e.g. after the cad-data repo publishes new fonts, templates, or samples), run **`pnpm sync:cad-data:force`** (or `pnpm sync:cad-data --force`). The forced path uses `git submodule update --remote` when git is available — so it tracks the latest `mlightcad/cad-data` branch instead of the commit pinned in `.gitmodules` — and falls back to a full jsDelivr re-download otherwise.
+`pnpm sync:cad-data` is **idempotent**: it skips when `cad-data/` already contains `fonts/fonts.json`. To refresh from upstream (e.g. after the cad-data repo publishes new fonts, templates, or samples), run **`pnpm sync:cad-data:force`** (or `pnpm sync:cad-data --force`). The forced path uses `git submodule update --remote` when git is available — so it tracks the latest `mlightcad/cad-data` branch instead of the commit pinned in `.gitmodules` — and falls back to jsDelivr otherwise. The jsDelivr path is **incremental**: it compares the GitHub tree listing (git blob hashes of `mlightcad/cad-data@main`) against local files and downloads only missing or changed ones. If the GitHub API is unreachable, it safely falls back to downloading everything (a stale local listing would otherwise hide upstream changes). Set `GITHUB_TOKEN` to raise the API rate limit.
 
 ## Usage
 

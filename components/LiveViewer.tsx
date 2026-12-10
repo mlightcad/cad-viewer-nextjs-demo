@@ -19,8 +19,9 @@ type Props = {
  * Browser-side live DWG/DXF viewer using @mlightcad/cad-simple-viewer.
  * Must only be mounted client-side (no SSR).
  *
- * DWG parser: prefers `@mlightcad/dwg-converter` when installed and deployed,
- * otherwise LibreDWG — same preference order as server-side prerendering.
+ * DWG parser: prefers `@mlightcad/dwg-converter` on the main thread when
+ * installed, otherwise LibreDWG in a worker — same preference order as
+ * server-side prerendering.
  */
 export function LiveViewer({ drawingId, fileName }: Props) {
   const { t, locale } = useI18n()
@@ -40,7 +41,6 @@ export function LiveViewer({ drawingId, fileName }: Props) {
           AcApDocManager,
           AcEdOpenMode,
           AcApI18n,
-          DWG_PARSER_WORKER_FILE,
           LIBREDWG_PARSER_WORKER_FILE,
           MTEXT_RENDERER_WORKER_FILE,
           acedApplyUiTheme,
@@ -49,14 +49,12 @@ export function LiveViewer({ drawingId, fileName }: Props) {
 
         if (cancelled) return
 
-        const dwgWorkerUrl = `/workers/${DWG_PARSER_WORKER_FILE}`
         const libredwgWorkerUrl = `/workers/${LIBREDWG_PARSER_WORKER_FILE}`
         const mtextUrl = `/workers/${MTEXT_RENDERER_WORKER_FILE}`
 
-        // Prefer the commercial parser; registerClientDwgConverter falls back to
-        // LibreDWG when the package is absent or its worker is not deployed.
+        // Prefer commercial main-thread parser; falls back to LibreDWG (worker)
+        // when the package is absent or its license/trial is unavailable.
         const dwg = await registerClientDwgConverter({
-          dwgWorkerUrl,
           libredwgWorkerUrl,
           licenseKey: dwgLicenseKeyFromEnv(),
         })
@@ -87,7 +85,8 @@ export function LiveViewer({ drawingId, fileName }: Props) {
           baseUrl: clientCadDataBaseUrl(),
           webworkerFileUrls: {
             mtextRender: mtextUrl,
-            dwgParser: dwg.workerUrl,
+            // Only LibreDWG needs a parser worker probe; commercial is main-thread.
+            ...(dwg.workerUrl ? { dwgParser: dwg.workerUrl } : {}),
           },
           // Built-in toolbar + dock palettes (replaces cad-simple-ui-plugin).
           simpleUi: {
@@ -141,10 +140,9 @@ export function LiveViewer({ drawingId, fileName }: Props) {
           )
           await registerLibreDwgConverter(libredwgWorkerUrl)
           /**
-           * Parser workers receive the file bytes as a *transferred*
-           * ArrayBuffer, so the failed attempt detached `buffer` (byteLength 0).
-           * Re-fetch instead of handing the worker an empty buffer, and only
-           * when the bytes are actually gone.
+           * Worker parsers may receive file bytes as a *transferred*
+           * ArrayBuffer (byteLength 0 afterward). Main-thread commercial parse
+           * usually keeps the buffer, but re-fetch if it was detached.
            */
           let retryBytes = buffer
           if (buffer.byteLength === 0) {

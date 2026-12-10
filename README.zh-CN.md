@@ -6,12 +6,12 @@
 
 | 模式 | 说明 | 适用场景 |
 |------|------|----------|
-| **实时解析（Live）** | 浏览器下载原始 DWG/DXF，用优先选中的 DWG 解析器（已安装并部署私有 `dwg-converter` 时用它，否则用 LibreDWG WASM）+ Web Worker 解析并渲染 | 需要实体级交互、与完整 viewer 能力一致 |
+| **实时解析（Live）** | 浏览器下载原始 DWG/DXF，用优先选中的 DWG 解析器（已安装私有 `dwg-converter` 时在主线程解析，否则用 LibreDWG WASM + Web Worker） | 需要实体级交互、与完整 viewer 能力一致 |
 | **预渲染（Prerendered）** | 服务端用 [`@mlightcad/cad-html-exporter`](https://www.npmjs.com/package/@mlightcad/cad-html-exporter)（纯 Node，无需浏览器）转成 **ACEX** 多文件包，浏览器只加载显示几何 | 发布/分享/反复查看，首屏更快、内存更少 |
 
 UI 支持 **English / 中文**（右上角切换，**默认英文**；用户选择写入 `localStorage`）。
 
-> 两条路径选择 DWG 解析器的规则一致：服务端看是否**已安装**私有 [`@mlightcad/dwg-converter`](https://github.com/mlightcad/dwg-converter)，浏览器端看是否**已安装且已部署其 worker**；不满足则回退 LibreDWG。服务端转换走无头 Node 导出器 [`@mlightcad/cad-html-exporter`](https://www.npmjs.com/package/@mlightcad/cad-html-exporter)。详见 [ACEX 托管指南](https://github.com/mlightcad/cad-viewer/blob/main/packages/cad-html-plugin/docs/acex-web-hosting-guide.md)。
+> 两条路径选择 DWG 解析器的规则一致：是否**已安装**私有 [`@mlightcad/dwg-converter`](https://github.com/mlightcad/dwg-converter)；不满足则回退 LibreDWG。浏览器实时解析时，商用解析器跑在**主线程**；LibreDWG 仍走 Web Worker。服务端转换走无头 Node 导出器 [`@mlightcad/cad-html-exporter`](https://www.npmjs.com/package/@mlightcad/cad-html-exporter)。详见 [ACEX 托管指南](https://github.com/mlightcad/cad-viewer/blob/main/packages/cad-html-plugin/docs/acex-web-hosting-guide.md)。
 
 ## 为什么要两种打开方式？
 
@@ -85,11 +85,12 @@ pnpm build
 2. 否则 → `libredwg`（始终可用）
 3. 服务端可用 `DWG_PARSER=dwg|libredwg` 强制指定；商业包可用 `DWG_LICENSE_KEY`（不设则试用）
 
-服务端由 `scripts/convert-drawing.mjs` 为 `exportFileToHtml` 选择解析器；浏览器端由 [`lib/client-dwg-parser.ts`](./lib/client-dwg-parser.ts) 在 `openDocument` 之前选择，并要求解析器 worker 确实**部署**在 `public/workers/` 下：
+服务端由 `scripts/convert-drawing.mjs` 为 `exportFileToHtml` 选择解析器；浏览器端由 [`lib/client-dwg-parser.ts`](./lib/client-dwg-parser.ts) 在 `openDocument` 之前选择（商用解析器主线程；LibreDWG 走已部署的 worker）：
 
 - 依赖包不存在 → 回退 LibreDWG
-- `dwg-parser-worker.js` 未部署 → 回退 LibreDWG
 - 商业包许可过期/无效 → 回退 LibreDWG
+
+**商用 `dwg-converter` 请用主线程：** 使用私有解析器时，应设置 `useWorker: false`（本示例已如此）。大图在 Worker 里解析完成后，把结果 post 回页面会触发 **structured clone**，开销随图纸体积上升；大约 **50 MB 及以上** 时，这次拷贝往往会拖慢打开。主线程解析可避免该拷贝，从而加快大图打开。小图差异通常不明显。LibreDWG 仍走 Worker（WASM），不受此建议影响。
 
 回退时会打 `console.warn`，因此浏览器端不会因为可选解析器不可用而打不开图纸。可用 `NEXT_PUBLIC_DWG_LICENSE_KEY` 提供浏览器端许可（不设则用该包的 30 天试用，状态存在 IndexedDB）。
 

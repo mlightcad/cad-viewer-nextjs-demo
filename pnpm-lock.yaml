@@ -12,26 +12,26 @@ importers:
         specifier: ^0.18.0
         version: 0.18.0
       '@mlightcad/cad-html-exporter':
-        specifier: 1.8.6
-        version: 1.8.6(@mlightcad/mtext-parser@1.5.8)(@velipso/polybool@1.1.1)(sharp@0.35.5(@types/node@20.19.43))
+        specifier: 1.9.0
+        version: 1.9.0(@mlightcad/mtext-parser@1.5.8)(@velipso/polybool@1.1.1)(sharp@0.35.5(@types/node@20.19.43))
       '@mlightcad/cad-pdf-exporter':
-        specifier: 1.8.6
-        version: 1.8.6(@velipso/polybool@1.1.1)
+        specifier: 1.9.0
+        version: 1.9.0(@velipso/polybool@1.1.1)
       '@mlightcad/cad-simple-viewer':
-        specifier: 1.8.6
-        version: 1.8.6(@mlightcad/data-model@1.16.21)(@mlightcad/mtext-parser@1.5.8)(@mlightcad/mtext-renderer@0.13.15(@mlightcad/mtext-parser@1.5.8)(three@0.186.1))(@mlightcad/three-renderer@1.8.6(@mlightcad/data-model@1.16.21)(@mlightcad/mtext-parser@1.5.8)(@mlightcad/mtext-renderer@0.13.15(@mlightcad/mtext-parser@1.5.8)(three@0.186.1))(@velipso/polybool@1.1.1)(three@0.186.1))(lodash-es@4.17.21)(three@0.186.1)
+        specifier: 1.9.0
+        version: 1.9.0(@mlightcad/data-model@1.16.31(@napi-rs/canvas@1.2.1))(@mlightcad/mtext-parser@1.5.8)(@mlightcad/mtext-renderer@0.13.19(@mlightcad/mtext-parser@1.5.8)(three@0.186.1))(@mlightcad/three-renderer@1.9.0(@mlightcad/data-model@1.16.31(@napi-rs/canvas@1.2.1))(@mlightcad/mtext-parser@1.5.8)(@mlightcad/mtext-renderer@0.13.19(@mlightcad/mtext-parser@1.5.8)(three@0.186.1))(@velipso/polybool@1.1.1)(three@0.186.1))(lodash-es@4.17.21)(three@0.186.1)
       '@mlightcad/data-model':
-        specifier: 1.16.21
-        version: 1.16.21
+        specifier: 1.16.31
+        version: 1.16.31(@napi-rs/canvas@1.2.1)
       '@mlightcad/libredwg-converter':
-        specifier: 3.16.20
-        version: 3.16.20(@mlightcad/data-model@1.16.21)
+        specifier: 3.16.31
+        version: 3.16.31(@mlightcad/data-model@1.16.31(@napi-rs/canvas@1.2.1))
       '@mlightcad/mtext-renderer':
-        specifier: 0.13.15
-        version: 0.13.15(@mlightcad/mtext-parser@1.5.8)(three@0.186.1)
+        specifier: 0.13.19
+        version: 0.13.19(@mlightcad/mtext-parser@1.5.8)(three@0.186.1)
       '@mlightcad/three-renderer':
-        specifier: 1.8.6
-        version: 1.8.6(@mlightcad/data-model@1.16.21)(@mlightcad/mtext-parser@1.5.8)(@mlightcad/mtext-renderer@0.13.15(@mlightcad/mtext-parser@1.5.8)(three@0.186.1))(@velipso/polybool@1.1.1)(three@0.186.1)
+        specifier: 1.9.0
+        version: 1.9.0(@mlightcad/data-model@1.16.31(@napi-rs/canvas@1.2.1))(@mlightcad/mtext-parser@1.5.8)(@mlightcad/mtext-renderer@0.13.19(@mlightcad/mtext-parser@1.5.8)(three@0.186.1))(@velipso/polybool@1.1.1)(three@0.186.1)
       drizzle-orm:
         specifier: ^0.45.2
         version: 0.45.2(@libsql/client@0.18.0)
@@ -89,8 +89,8 @@ importers:
         version: 5.9.3
     optionalDependencies:
       '@mlightcad/dwg-converter':
-        specifier: https://npm.pkg.github.com/download/@mlightcad/dwg-converter/1.16.21/c299b8a365b42c5142de1ae73edc627ae10122d4
-        version: https://npm.pkg.github.com/download/@mlightcad/dwg-converter/1.16.21/c299b8a365b42c5142de1ae73edc627ae10122d4(@mlightcad/data-model@1.16.21)
+        specifier: https://npm.pkg.github.com/download/@mlightcad/dwg-converter/1.16.31/ba8e25691c557f5dcf395e5cf8110c1d1637f234
+        version: https://npm.pkg.github.com/download/@mlightcad/dwg-converter/1.16.31/ba8e25691c557f5dcf395e5cf8110c1d1637f234(@mlightcad/data-model@1.16.31(@napi-rs/canvas@1.2.1))
 
 packages:
 
@@ -954,107 +954,182 @@ packages:
     resolution: {integrity: sha512-Z7C/xXCiGWsg0KuKsHTKJxbWhpI3Vs5GwLfOean7MGyVFGqdRgBbAjOCh6u4bbjPc/8MJ2pZmK/0DLdCbivLDA==}
     engines: {node: '>=8'}
 
-  '@mlightcad/cad-html-core@1.8.6':
-    resolution: {integrity: sha512-1bnwqzNPpTxtzjI2Bpfsl9sAdomZH3v61L+YE6u0HOYeoz90BgTNH9PY+ovzfQw6iyKOQt/ceOw2jD87a9Bomg==}
+  '@mlightcad/cad-html-core@1.9.0':
+    resolution: {integrity: sha512-rAOda3AxD58kVhrkcKZO2kdgBSE5EwI/PbMkJW4Fv5gKjJijAR4ZMQ9DJQUNq6rRIQPF3mWCntR6BVzPaU63+A==}
     peerDependencies:
-      '@mlightcad/data-model': 1.16.21
-      '@mlightcad/three-renderer': ^1.8.6
+      '@mlightcad/data-model': 1.16.31
+      '@mlightcad/three-renderer': ^1.9.0
       three: ^0.186.1
 
-  '@mlightcad/cad-html-exporter@1.8.6':
-    resolution: {integrity: sha512-3n89Kepy2WhqeND5TH41c4qxOjvZ05xpwXOFI2E/HXdibHpMlxU26mplzD3iOBEaTOBhST1GYx3guwZ0IVCwQw==}
+  '@mlightcad/cad-html-exporter@1.9.0':
+    resolution: {integrity: sha512-M2QJXlbQ53EKBPmVNnVfn1SK63QQdZRkpzdLMEiWxttf1seMSOwLGYYMHaTEGgU/Hj0I5e0HwWbuan9KhFcdBg==}
     engines: {node: '>=22'}
 
-  '@mlightcad/cad-pdf-core@1.8.6':
-    resolution: {integrity: sha512-bPp1tT7DJxDXOVwYswv2w9pP6diqquOUkAu4W6nm+UUqLfqkAVY9AGUhlPApwEFsxLRBtpkPSSiHcGR4hsiJvw==}
+  '@mlightcad/cad-pdf-core@1.9.0':
+    resolution: {integrity: sha512-lEa3Ks0qeeNyI4TbIyd/tuF1TiEgzz7k7kJt37tB6Q8z+UQnuO/eDHFAi4aNvyspKEC+4k2UahI0WCUjRY2HxA==}
     peerDependencies:
-      '@mlightcad/data-model': 1.16.21
+      '@mlightcad/data-model': 1.16.31
       '@mlightcad/mtext-parser': 1.5.8
-      '@mlightcad/pdf-renderer': ^1.8.6
-      '@mlightcad/three-renderer': ^1.8.6
+      '@mlightcad/pdf-renderer': ^1.9.0
+      '@mlightcad/three-renderer': ^1.9.0
 
-  '@mlightcad/cad-pdf-exporter@1.8.6':
-    resolution: {integrity: sha512-LA7xmJPiRurn7MTfpzsrR1AfYvDRS/eb20hvSnLBujfkcBmvd8czhLaS9sYTbByOHi3ahPob9CzxjO+f6qS+fw==}
+  '@mlightcad/cad-pdf-exporter@1.9.0':
+    resolution: {integrity: sha512-+BiPm4up7DCUnyXKB7QasoC2TJnihg8zvfwsiKxfa7Uv5zq1wSpb7ykTXGZ0bllJWHvKSd22tHrhERzJ1+XjgA==}
     engines: {node: '>=22'}
 
-  '@mlightcad/cad-simple-viewer@1.8.6':
-    resolution: {integrity: sha512-gxAR5BstJHviBLZtWIHEKcCmgiRGCKjx4x0yunkVBN6tUMTavn1VZ8WrsfkIzEW1Z7gOju3j9+GnQ6MM05tTkg==}
+  '@mlightcad/cad-simple-viewer@1.9.0':
+    resolution: {integrity: sha512-84gH5OIiH/lAOApdzlRMAaRJpR2FZwYyfi/kYvpHAUKhcQUQoLMdlCXZAB+O/wQf+SkFwomyDPhHOVKze13keg==}
     peerDependencies:
-      '@mlightcad/data-model': 1.16.21
+      '@mlightcad/data-model': 1.16.31
       '@mlightcad/mtext-parser': 1.5.8
-      '@mlightcad/mtext-renderer': 0.13.15
-      '@mlightcad/three-renderer': ^1.8.6
+      '@mlightcad/mtext-renderer': 0.13.19
+      '@mlightcad/three-renderer': ^1.9.0
       lodash-es: 4.17.21
       three: ^0.186.1
 
-  '@mlightcad/common@1.16.21':
-    resolution: {integrity: sha512-YA2esOHY4zWA/XzAFZHb78A+bsqaWJIGRhq+v+hPHnhr3/ut/xCPwEwAdjrkqUpsOsd2CCLETI1BNckx5Kl5TQ==}
+  '@mlightcad/common@1.16.31':
+    resolution: {integrity: sha512-myAjmQ/u/igRyEwh2gu3f0s/cD60fJrrXtBZBv0bz1SHvDfb2gLCGymZz7Cje5Ti7vhIzmcZs2/tD4sihJuQIA==}
 
-  '@mlightcad/data-model@1.16.21':
-    resolution: {integrity: sha512-2LyCf/OwIsmDnd4gsZKotttKt5De4tqayxs0j5medHblpcTJPUROWl+uYNKkfrPfXfT5eH71W55EzzHYya5Ocw==}
+  '@mlightcad/data-model@1.16.31':
+    resolution: {integrity: sha512-bEJNmdAWS2mpnCDJ92tMA4gffa1WO4MGB7abD84O3HUpnkNG3iuMku8BQLZ69pgDJEcRhsgui0F+QU9H671oDQ==}
+    peerDependencies:
+      '@napi-rs/canvas': ^1.0.10
+    peerDependenciesMeta:
+      '@napi-rs/canvas':
+        optional: true
 
-  '@mlightcad/dwg-converter@https://npm.pkg.github.com/download/@mlightcad/dwg-converter/1.16.21/c299b8a365b42c5142de1ae73edc627ae10122d4':
-    resolution: {integrity: sha512-BuPsmWaQLJfT/FSGznsiu9Ksq9Ohyz8TcYqlGhXdcT/K0IBTn6aRggWGOikUCJ6pVgnM0w206aBJHISuRhgnDw==, tarball: https://npm.pkg.github.com/download/@mlightcad/dwg-converter/1.16.21/c299b8a365b42c5142de1ae73edc627ae10122d4}
-    version: 1.16.21
+  '@mlightcad/dwg-converter@https://npm.pkg.github.com/download/@mlightcad/dwg-converter/1.16.31/ba8e25691c557f5dcf395e5cf8110c1d1637f234':
+    resolution: {integrity: sha512-huwJOhuVsndrM0ybgZwolSfxePJ0/GSKGl5Fu6omOhMVTPIOQWfYj3ZINtO+4ynCedJTiWjJsjUOJa8UEmqzpw==, tarball: https://npm.pkg.github.com/download/@mlightcad/dwg-converter/1.16.31/ba8e25691c557f5dcf395e5cf8110c1d1637f234}
+    version: 1.16.31
     engines: {pnpm: '>=10'}
     peerDependencies:
-      '@mlightcad/data-model': 1.16.21
+      '@mlightcad/data-model': 1.16.31
 
-  '@mlightcad/geometry-engine@3.16.21':
-    resolution: {integrity: sha512-mE6BA3kVNlvq+RdBR2EIeNKPTovUHA27YvKpS2mL4akg2TVv7gYTUf4J5uYUp7HGdsD8hzDJPOMb/xf1sPDMZQ==}
+  '@mlightcad/geometry-engine@3.16.31':
+    resolution: {integrity: sha512-vdOPy1woXoyoYkVaNgYkfkV2lIcs/8+PzwW8uKLVt16t1SgQGKi/5+7Fw38nMBT+P30k2Nrb/A+MmMs+WXOmbw==}
     peerDependencies:
-      '@mlightcad/common': ^1.16.21
+      '@mlightcad/common': ^1.16.31
 
-  '@mlightcad/graphic-interface@3.16.21':
-    resolution: {integrity: sha512-0z6+XibhAYOEjchq4cghzVUOF0WemkoSisMNwKg4bMmSr3Kd1/q/MNSFAkZnqgNlAUzVup+ObL4jsLJx9DNMLg==}
+  '@mlightcad/graphic-interface@3.16.31':
+    resolution: {integrity: sha512-jxh5usUZXf+UYKnWtWADML736K9MsBfdyov52wp5Q8A2CTeg610ZVfpXyKTeCoyxCohwBNXC05QlSmRkpLlyLg==}
     peerDependencies:
-      '@mlightcad/common': ^1.16.21
-      '@mlightcad/geometry-engine': ^3.16.21
+      '@mlightcad/common': ^1.16.31
+      '@mlightcad/geometry-engine': ^3.16.31
 
-  '@mlightcad/libredwg-converter@3.16.20':
-    resolution: {integrity: sha512-HHu/asfI9kmBJpycWrR/sNNLo7ecyYhKeC6JwkyvTNcs334kjAJNLM0fuWQ4wz8gwmJMS4fU+vGXxyMin5N0Iw==}
+  '@mlightcad/libredwg-converter@3.16.31':
+    resolution: {integrity: sha512-zuQi1vhjb4YiCJxl7FeJNlMN7yv8ldbFb9dqeUU5iVkOj7DPJG49EHmOgbeSsRNo0KZkgomwi5xKnq/W0DdKpQ==}
     peerDependencies:
-      '@mlightcad/data-model': ^1.16.20
+      '@mlightcad/data-model': ^1.16.31
 
-  '@mlightcad/libredwg-converter@3.16.21':
-    resolution: {integrity: sha512-Czu7LAkBN7aPZMlKInC0ODjAwiXy8h6kFa36sk73kr4StwDaTctE6cMaEZbBFjiBE8GhaX/DtuswBfVNi9f56Q==}
-    peerDependencies:
-      '@mlightcad/data-model': ^1.16.21
-
-  '@mlightcad/libredwg-web@0.9.10':
-    resolution: {integrity: sha512-XS4f534X39mg6mRc4UGCxElO9AvT9sPb3SCvyRWznFLkMlP3o4rbejVm2SUBKX1Zqb+vpQWvWvng43h8MAfZMw==}
-    engines: {node: '>=20'}
-
-  '@mlightcad/libredwg-web@0.9.11':
-    resolution: {integrity: sha512-Dc7RRotH3am4V0f+1yAbpZgZNEd9W6yVWy3dgLCJI+f7q60w2nNrqqczGYhSX5YQ+5SLMti8cg6HyKCFYRr9ag==}
+  '@mlightcad/libredwg-web@0.9.16':
+    resolution: {integrity: sha512-GUeepJY4chWd9t/PRF/uMUK5R0Y5TEpF1/m3H31PMTbv5hJ1fLGVw1So95qKUgQseYHElahf1sgr3LMBDI3/qQ==}
     engines: {node: '>=20'}
 
   '@mlightcad/mtext-parser@1.5.8':
     resolution: {integrity: sha512-aXSSSnYm0+aUGlEkYsKGWpmddd/I5zlT+fbTGWubGkXkUT6P5qbE080FGcRlGUHPdD+9zJS0UF1lE0UBL4Kg6g==}
 
-  '@mlightcad/mtext-renderer@0.13.15':
-    resolution: {integrity: sha512-W1akEIA8LY00sn0AYokMkNQU06PnDG8k8FqcDzZ/1Jx0PaiTQOjuZw5lpMGdB+3Q5qlw/sZlzYhIJ14bkh1Zng==}
+  '@mlightcad/mtext-renderer@0.13.19':
+    resolution: {integrity: sha512-IlyNnFaE44Kd7UanmfybQ3WWZHTOf3/QBCE+4r6I02Ylb594ZkzmKmtKX6zVHGs9wxkVhzRWRi6ZtMJ1CDS+iQ==}
     peerDependencies:
       '@mlightcad/mtext-parser': ^1.5.8
       three: '>=0.185.1'
 
-  '@mlightcad/pdf-renderer@1.8.6':
-    resolution: {integrity: sha512-hSslVayIKtJPNCYq0FMehfSMc1bNLZeTKK5SOqTPMDlv6wCzlISVLrHu2Dbrsdb1rPNlbSQeGqN7ru8JczlrXw==}
+  '@mlightcad/pdf-renderer@1.9.0':
+    resolution: {integrity: sha512-wE4611YestmtBU9RMNSeJg1AI7NVIi3Cq9cjz8HLXKqPimT23iLfKWJaYzGfpAwUirOf0gu7fK2ub8rWMAKdIA==}
     peerDependencies:
-      '@mlightcad/data-model': 1.16.21
+      '@mlightcad/data-model': 1.16.31
       '@mlightcad/mtext-parser': 1.5.8
+      '@napi-rs/canvas': ^1.0.10
+    peerDependenciesMeta:
+      '@napi-rs/canvas':
+        optional: true
 
   '@mlightcad/shx-parser@1.4.6':
     resolution: {integrity: sha512-zwLVdRAUIH+Ud4/r695XhdRYLoPKhek0wXp/Cc+sDotXAHtDQFb5JcDqrmREtAW8viNPPgP6Y/LB00VjxR77AQ==}
 
-  '@mlightcad/three-renderer@1.8.6':
-    resolution: {integrity: sha512-BXMPMIDdipoJk6uIItCQL3FkTPyBKxFBU+WnrZkmX949Gi/uKCdpmPlLD1JqQy2MXGghYQvqm/KKku18YH6b7g==}
+  '@mlightcad/three-renderer@1.9.0':
+    resolution: {integrity: sha512-kcEgWFyjwi0Xwu8fXwjj9GJ1xPpp/jWXbMENvsbUaVkYSsjV9rdHzzXYrb+nozgprbwMMsv/Lt81OxtP7JT+wQ==}
     peerDependencies:
-      '@mlightcad/data-model': 1.16.21
+      '@mlightcad/data-model': 1.16.31
       '@mlightcad/mtext-parser': 1.5.8
-      '@mlightcad/mtext-renderer': 0.13.15
+      '@mlightcad/mtext-renderer': 0.13.19
       '@velipso/polybool': ^1.1.1
       three: ^0.186.1
+
+  '@napi-rs/canvas-android-arm64@1.2.1':
+    resolution: {integrity: sha512-CtM+0Xieqc8jMyIm6sPLbnvDut4/BmSAP+HQnbbwPcw3ZG+bY1NhwndtpOzAPcNbIPyWuiShSF99/Ja7vYeXbw==}
+    engines: {node: '>= 10'}
+    cpu: [arm64]
+    os: [android]
+
+  '@napi-rs/canvas-darwin-arm64@1.2.1':
+    resolution: {integrity: sha512-DazlaWwTa1xIdROpA8e95ttU4yNedl6brXbqBm+upoQ/1WIpmDu4zwanYp6ftGIbrjMld/OjJK15kFrDPWLoEQ==}
+    engines: {node: '>= 10'}
+    cpu: [arm64]
+    os: [darwin]
+
+  '@napi-rs/canvas-darwin-x64@1.2.1':
+    resolution: {integrity: sha512-XU9zFjeRusfeP49/Dk4CNqvMzxOiBtrl6Qoyndp2Wxk0LhJxgiUhhSMGLIripipZZKfKJOo1h/k8FswMVk0PuA==}
+    engines: {node: '>= 10'}
+    cpu: [x64]
+    os: [darwin]
+
+  '@napi-rs/canvas-linux-arm-gnueabihf@1.2.1':
+    resolution: {integrity: sha512-24R1MI8ZcWSrqU5rD+hRelWsoExMc4Bo8vRbIIge4f5X97P4pvrPMIMV0e5szSyU9y5aF8gA+CCXwWWRwFthYg==}
+    engines: {node: '>= 10'}
+    cpu: [arm]
+    os: [linux]
+
+  '@napi-rs/canvas-linux-arm64-gnu@1.2.1':
+    resolution: {integrity: sha512-2pxxAlQ3wTYxqZnuqXhQbE4sTvLC1/dYkuPpudggCgvQXRb6KYm6K01UAL2kWqpkTqFmy6kHfIjLJ/86vQhOnQ==}
+    engines: {node: '>= 10'}
+    cpu: [arm64]
+    os: [linux]
+    libc: [glibc]
+
+  '@napi-rs/canvas-linux-arm64-musl@1.2.1':
+    resolution: {integrity: sha512-+Ksk8ilbmbA4oMu+BfOL/WZMeDY0Z40TblthqS8Ssr6K7MFXh9707O1H3uJcVx3H7plXWsDuycGai20FBRO0sg==}
+    engines: {node: '>= 10'}
+    cpu: [arm64]
+    os: [linux]
+    libc: [musl]
+
+  '@napi-rs/canvas-linux-riscv64-gnu@1.2.1':
+    resolution: {integrity: sha512-B7Y0cljUn/kTmDiSJ7q94axEvQMJLoJZX8FDf8+JdvAkQiUR2tHnDomGIxtHsvXGmzf3UE736YdtvNLEfCDjdg==}
+    engines: {node: '>= 10'}
+    cpu: [riscv64]
+    os: [linux]
+    libc: [glibc]
+
+  '@napi-rs/canvas-linux-x64-gnu@1.2.1':
+    resolution: {integrity: sha512-1/7y8Yx589PcQE8Xuvc0ZLRwEsjA1FonfV+ZWUS4s+pwI6Aa5i+VHUhAv+pR1692A+mIjuaH5FpH89+CFK0Nng==}
+    engines: {node: '>= 10'}
+    cpu: [x64]
+    os: [linux]
+    libc: [glibc]
+
+  '@napi-rs/canvas-linux-x64-musl@1.2.1':
+    resolution: {integrity: sha512-fiO90vFdt9Kq3v+sPHSczzbpRi2CTMx6NQdfD31zfJFeouXVR8EeiGyHpXuV5wwE6ui7IQLmVTHq7Uz3V0xq/w==}
+    engines: {node: '>= 10'}
+    cpu: [x64]
+    os: [linux]
+    libc: [musl]
+
+  '@napi-rs/canvas-win32-arm64-msvc@1.2.1':
+    resolution: {integrity: sha512-COZrzxhGGpWwP+3xMtppDz3J7ycLKsIZfClKxAmJRZFR5sVmiujy+ShnMyzmQtzTzpFInxkzQ35maAxYjR88kA==}
+    engines: {node: '>= 10'}
+    cpu: [arm64]
+    os: [win32]
+
+  '@napi-rs/canvas-win32-x64-msvc@1.2.1':
+    resolution: {integrity: sha512-oPzPLrFlox/NAcqVVT8mHaXF0FsQ2XXX3nWy/l5yV/NksxBf9V/nnCes+O5fz+xzzwDNVjL5EOk7+siz5HmfCA==}
+    engines: {node: '>= 10'}
+    cpu: [x64]
+    os: [win32]
+
+  '@napi-rs/canvas@1.2.1':
+    resolution: {integrity: sha512-dTFJYKi4eE9Yr9FlLi7hN/Q+15VVmpnA1HrKkTzGQuWiVw5MWBL2reLXAaXUMENmzKxtlqYCtCp1NIeQqx+uEA==}
+    engines: {node: '>= 10'}
 
   '@napi-rs/wasm-runtime@1.2.4':
     resolution: {integrity: sha512-AJxoUD2/15ESHbvpcyjU274nsAPLuOtPHCk0vKJM5pj//Fg/B1FXNWjPnXTT9PymCYYiHo4zPj0ZomXBKhoy7g==}
@@ -3530,109 +3605,102 @@ snapshots:
 
   '@lukeed/csprng@1.1.0': {}
 
-  '@mlightcad/cad-html-core@1.8.6(@mlightcad/data-model@1.16.21)(@mlightcad/three-renderer@1.8.6(@mlightcad/data-model@1.16.21)(@mlightcad/mtext-parser@1.5.8)(@mlightcad/mtext-renderer@0.13.15(@mlightcad/mtext-parser@1.5.8)(three@0.186.1))(@velipso/polybool@1.1.1)(three@0.186.1))(three@0.186.1)':
+  '@mlightcad/cad-html-core@1.9.0(@mlightcad/data-model@1.16.31(@napi-rs/canvas@1.2.1))(@mlightcad/three-renderer@1.9.0(@mlightcad/data-model@1.16.31(@napi-rs/canvas@1.2.1))(@mlightcad/mtext-parser@1.5.8)(@mlightcad/mtext-renderer@0.13.19(@mlightcad/mtext-parser@1.5.8)(three@0.186.1))(@velipso/polybool@1.1.1)(three@0.186.1))(three@0.186.1)':
     dependencies:
-      '@mlightcad/data-model': 1.16.21
-      '@mlightcad/three-renderer': 1.8.6(@mlightcad/data-model@1.16.21)(@mlightcad/mtext-parser@1.5.8)(@mlightcad/mtext-renderer@0.13.15(@mlightcad/mtext-parser@1.5.8)(three@0.186.1))(@velipso/polybool@1.1.1)(three@0.186.1)
+      '@mlightcad/data-model': 1.16.31(@napi-rs/canvas@1.2.1)
+      '@mlightcad/three-renderer': 1.9.0(@mlightcad/data-model@1.16.31(@napi-rs/canvas@1.2.1))(@mlightcad/mtext-parser@1.5.8)(@mlightcad/mtext-renderer@0.13.19(@mlightcad/mtext-parser@1.5.8)(three@0.186.1))(@velipso/polybool@1.1.1)(three@0.186.1)
       fflate: 0.8.3
       three: 0.186.1
 
-  '@mlightcad/cad-html-exporter@1.8.6(@mlightcad/mtext-parser@1.5.8)(@velipso/polybool@1.1.1)(sharp@0.35.5(@types/node@20.19.43))':
+  '@mlightcad/cad-html-exporter@1.9.0(@mlightcad/mtext-parser@1.5.8)(@velipso/polybool@1.1.1)(sharp@0.35.5(@types/node@20.19.43))':
     dependencies:
       '@huh-david/bmp-js': 0.8.8(sharp@0.35.5(@types/node@20.19.43))
-      '@mlightcad/cad-html-core': 1.8.6(@mlightcad/data-model@1.16.21)(@mlightcad/three-renderer@1.8.6(@mlightcad/data-model@1.16.21)(@mlightcad/mtext-parser@1.5.8)(@mlightcad/mtext-renderer@0.13.15(@mlightcad/mtext-parser@1.5.8)(three@0.186.1))(@velipso/polybool@1.1.1)(three@0.186.1))(three@0.186.1)
-      '@mlightcad/data-model': 1.16.21
-      '@mlightcad/libredwg-converter': 3.16.21(@mlightcad/data-model@1.16.21)
-      '@mlightcad/libredwg-web': 0.9.10
-      '@mlightcad/mtext-renderer': 0.13.15(@mlightcad/mtext-parser@1.5.8)(three@0.186.1)
-      '@mlightcad/three-renderer': 1.8.6(@mlightcad/data-model@1.16.21)(@mlightcad/mtext-parser@1.5.8)(@mlightcad/mtext-renderer@0.13.15(@mlightcad/mtext-parser@1.5.8)(three@0.186.1))(@velipso/polybool@1.1.1)(three@0.186.1)
+      '@mlightcad/cad-html-core': 1.9.0(@mlightcad/data-model@1.16.31(@napi-rs/canvas@1.2.1))(@mlightcad/three-renderer@1.9.0(@mlightcad/data-model@1.16.31(@napi-rs/canvas@1.2.1))(@mlightcad/mtext-parser@1.5.8)(@mlightcad/mtext-renderer@0.13.19(@mlightcad/mtext-parser@1.5.8)(three@0.186.1))(@velipso/polybool@1.1.1)(three@0.186.1))(three@0.186.1)
+      '@mlightcad/data-model': 1.16.31(@napi-rs/canvas@1.2.1)
+      '@mlightcad/libredwg-converter': 3.16.31(@mlightcad/data-model@1.16.31(@napi-rs/canvas@1.2.1))
+      '@mlightcad/libredwg-web': 0.9.16
+      '@mlightcad/mtext-renderer': 0.13.19(@mlightcad/mtext-parser@1.5.8)(three@0.186.1)
+      '@mlightcad/three-renderer': 1.9.0(@mlightcad/data-model@1.16.31(@napi-rs/canvas@1.2.1))(@mlightcad/mtext-parser@1.5.8)(@mlightcad/mtext-renderer@0.13.19(@mlightcad/mtext-parser@1.5.8)(three@0.186.1))(@velipso/polybool@1.1.1)(three@0.186.1)
+      '@napi-rs/canvas': 1.2.1
       jpeg-js: 0.4.4
       pngjs: 7.0.0
       three: 0.186.1
       web-worker: 1.5.0
     transitivePeerDependencies:
       - '@mlightcad/mtext-parser'
-      - '@napi-rs/canvas'
       - '@velipso/polybool'
       - sharp
 
-  '@mlightcad/cad-pdf-core@1.8.6(@mlightcad/data-model@1.16.21)(@mlightcad/mtext-parser@1.5.8)(@mlightcad/pdf-renderer@1.8.6(@mlightcad/data-model@1.16.21)(@mlightcad/mtext-parser@1.5.8))(@mlightcad/three-renderer@1.8.6(@mlightcad/data-model@1.16.21)(@mlightcad/mtext-parser@1.5.8)(@mlightcad/mtext-renderer@0.13.15(@mlightcad/mtext-parser@1.5.8)(three@0.186.1))(@velipso/polybool@1.1.1)(three@0.186.1))':
+  '@mlightcad/cad-pdf-core@1.9.0(@mlightcad/data-model@1.16.31(@napi-rs/canvas@1.2.1))(@mlightcad/mtext-parser@1.5.8)(@mlightcad/pdf-renderer@1.9.0(@mlightcad/data-model@1.16.31(@napi-rs/canvas@1.2.1))(@mlightcad/mtext-parser@1.5.8)(@napi-rs/canvas@1.2.1))(@mlightcad/three-renderer@1.9.0(@mlightcad/data-model@1.16.31(@napi-rs/canvas@1.2.1))(@mlightcad/mtext-parser@1.5.8)(@mlightcad/mtext-renderer@0.13.19(@mlightcad/mtext-parser@1.5.8)(three@0.186.1))(@velipso/polybool@1.1.1)(three@0.186.1))':
     dependencies:
-      '@mlightcad/data-model': 1.16.21
+      '@mlightcad/data-model': 1.16.31(@napi-rs/canvas@1.2.1)
       '@mlightcad/mtext-parser': 1.5.8
-      '@mlightcad/pdf-renderer': 1.8.6(@mlightcad/data-model@1.16.21)(@mlightcad/mtext-parser@1.5.8)
-      '@mlightcad/three-renderer': 1.8.6(@mlightcad/data-model@1.16.21)(@mlightcad/mtext-parser@1.5.8)(@mlightcad/mtext-renderer@0.13.15(@mlightcad/mtext-parser@1.5.8)(three@0.186.1))(@velipso/polybool@1.1.1)(three@0.186.1)
+      '@mlightcad/pdf-renderer': 1.9.0(@mlightcad/data-model@1.16.31(@napi-rs/canvas@1.2.1))(@mlightcad/mtext-parser@1.5.8)(@napi-rs/canvas@1.2.1)
+      '@mlightcad/three-renderer': 1.9.0(@mlightcad/data-model@1.16.31(@napi-rs/canvas@1.2.1))(@mlightcad/mtext-parser@1.5.8)(@mlightcad/mtext-renderer@0.13.19(@mlightcad/mtext-parser@1.5.8)(three@0.186.1))(@velipso/polybool@1.1.1)(three@0.186.1)
 
-  '@mlightcad/cad-pdf-exporter@1.8.6(@velipso/polybool@1.1.1)':
+  '@mlightcad/cad-pdf-exporter@1.9.0(@velipso/polybool@1.1.1)':
     dependencies:
-      '@mlightcad/cad-pdf-core': 1.8.6(@mlightcad/data-model@1.16.21)(@mlightcad/mtext-parser@1.5.8)(@mlightcad/pdf-renderer@1.8.6(@mlightcad/data-model@1.16.21)(@mlightcad/mtext-parser@1.5.8))(@mlightcad/three-renderer@1.8.6(@mlightcad/data-model@1.16.21)(@mlightcad/mtext-parser@1.5.8)(@mlightcad/mtext-renderer@0.13.15(@mlightcad/mtext-parser@1.5.8)(three@0.186.1))(@velipso/polybool@1.1.1)(three@0.186.1))
-      '@mlightcad/data-model': 1.16.21
-      '@mlightcad/libredwg-converter': 3.16.21(@mlightcad/data-model@1.16.21)
-      '@mlightcad/libredwg-web': 0.9.10
+      '@mlightcad/cad-pdf-core': 1.9.0(@mlightcad/data-model@1.16.31(@napi-rs/canvas@1.2.1))(@mlightcad/mtext-parser@1.5.8)(@mlightcad/pdf-renderer@1.9.0(@mlightcad/data-model@1.16.31(@napi-rs/canvas@1.2.1))(@mlightcad/mtext-parser@1.5.8)(@napi-rs/canvas@1.2.1))(@mlightcad/three-renderer@1.9.0(@mlightcad/data-model@1.16.31(@napi-rs/canvas@1.2.1))(@mlightcad/mtext-parser@1.5.8)(@mlightcad/mtext-renderer@0.13.19(@mlightcad/mtext-parser@1.5.8)(three@0.186.1))(@velipso/polybool@1.1.1)(three@0.186.1))
+      '@mlightcad/data-model': 1.16.31(@napi-rs/canvas@1.2.1)
+      '@mlightcad/libredwg-converter': 3.16.31(@mlightcad/data-model@1.16.31(@napi-rs/canvas@1.2.1))
+      '@mlightcad/libredwg-web': 0.9.16
       '@mlightcad/mtext-parser': 1.5.8
-      '@mlightcad/mtext-renderer': 0.13.15(@mlightcad/mtext-parser@1.5.8)(three@0.186.1)
-      '@mlightcad/pdf-renderer': 1.8.6(@mlightcad/data-model@1.16.21)(@mlightcad/mtext-parser@1.5.8)
-      '@mlightcad/three-renderer': 1.8.6(@mlightcad/data-model@1.16.21)(@mlightcad/mtext-parser@1.5.8)(@mlightcad/mtext-renderer@0.13.15(@mlightcad/mtext-parser@1.5.8)(three@0.186.1))(@velipso/polybool@1.1.1)(three@0.186.1)
+      '@mlightcad/mtext-renderer': 0.13.19(@mlightcad/mtext-parser@1.5.8)(three@0.186.1)
+      '@mlightcad/pdf-renderer': 1.9.0(@mlightcad/data-model@1.16.31(@napi-rs/canvas@1.2.1))(@mlightcad/mtext-parser@1.5.8)(@napi-rs/canvas@1.2.1)
+      '@mlightcad/three-renderer': 1.9.0(@mlightcad/data-model@1.16.31(@napi-rs/canvas@1.2.1))(@mlightcad/mtext-parser@1.5.8)(@mlightcad/mtext-renderer@0.13.19(@mlightcad/mtext-parser@1.5.8)(three@0.186.1))(@velipso/polybool@1.1.1)(three@0.186.1)
+      '@napi-rs/canvas': 1.2.1
       three: 0.186.1
       web-worker: 1.5.0
     transitivePeerDependencies:
-      - '@napi-rs/canvas'
       - '@velipso/polybool'
 
-  '@mlightcad/cad-simple-viewer@1.8.6(@mlightcad/data-model@1.16.21)(@mlightcad/mtext-parser@1.5.8)(@mlightcad/mtext-renderer@0.13.15(@mlightcad/mtext-parser@1.5.8)(three@0.186.1))(@mlightcad/three-renderer@1.8.6(@mlightcad/data-model@1.16.21)(@mlightcad/mtext-parser@1.5.8)(@mlightcad/mtext-renderer@0.13.15(@mlightcad/mtext-parser@1.5.8)(three@0.186.1))(@velipso/polybool@1.1.1)(three@0.186.1))(lodash-es@4.17.21)(three@0.186.1)':
+  '@mlightcad/cad-simple-viewer@1.9.0(@mlightcad/data-model@1.16.31(@napi-rs/canvas@1.2.1))(@mlightcad/mtext-parser@1.5.8)(@mlightcad/mtext-renderer@0.13.19(@mlightcad/mtext-parser@1.5.8)(three@0.186.1))(@mlightcad/three-renderer@1.9.0(@mlightcad/data-model@1.16.31(@napi-rs/canvas@1.2.1))(@mlightcad/mtext-parser@1.5.8)(@mlightcad/mtext-renderer@0.13.19(@mlightcad/mtext-parser@1.5.8)(three@0.186.1))(@velipso/polybool@1.1.1)(three@0.186.1))(lodash-es@4.17.21)(three@0.186.1)':
     dependencies:
-      '@mlightcad/data-model': 1.16.21
+      '@mlightcad/data-model': 1.16.31(@napi-rs/canvas@1.2.1)
       '@mlightcad/mtext-parser': 1.5.8
-      '@mlightcad/mtext-renderer': 0.13.15(@mlightcad/mtext-parser@1.5.8)(three@0.186.1)
-      '@mlightcad/three-renderer': 1.8.6(@mlightcad/data-model@1.16.21)(@mlightcad/mtext-parser@1.5.8)(@mlightcad/mtext-renderer@0.13.15(@mlightcad/mtext-parser@1.5.8)(three@0.186.1))(@velipso/polybool@1.1.1)(three@0.186.1)
+      '@mlightcad/mtext-renderer': 0.13.19(@mlightcad/mtext-parser@1.5.8)(three@0.186.1)
+      '@mlightcad/three-renderer': 1.9.0(@mlightcad/data-model@1.16.31(@napi-rs/canvas@1.2.1))(@mlightcad/mtext-parser@1.5.8)(@mlightcad/mtext-renderer@0.13.19(@mlightcad/mtext-parser@1.5.8)(three@0.186.1))(@velipso/polybool@1.1.1)(three@0.186.1)
       lodash-es: 4.17.21
       three: 0.186.1
 
-  '@mlightcad/common@1.16.21':
+  '@mlightcad/common@1.16.31':
     dependencies:
       loglevel: 1.9.2
 
-  '@mlightcad/data-model@1.16.21':
+  '@mlightcad/data-model@1.16.31(@napi-rs/canvas@1.2.1)':
     dependencies:
-      '@mlightcad/common': 1.16.21
-      '@mlightcad/geometry-engine': 3.16.21(@mlightcad/common@1.16.21)
-      '@mlightcad/graphic-interface': 3.16.21(@mlightcad/common@1.16.21)(@mlightcad/geometry-engine@3.16.21(@mlightcad/common@1.16.21))
-      emf-converter: 5.0.14
+      '@mlightcad/common': 1.16.31
+      '@mlightcad/geometry-engine': 3.16.31(@mlightcad/common@1.16.31)
+      '@mlightcad/graphic-interface': 3.16.31(@mlightcad/common@1.16.31)(@mlightcad/geometry-engine@3.16.31(@mlightcad/common@1.16.31))
+      emf-converter: 5.0.14(@napi-rs/canvas@1.2.1)
       uid: 2.0.2
-    transitivePeerDependencies:
-      - '@napi-rs/canvas'
+    optionalDependencies:
+      '@napi-rs/canvas': 1.2.1
 
-  '@mlightcad/dwg-converter@https://npm.pkg.github.com/download/@mlightcad/dwg-converter/1.16.21/c299b8a365b42c5142de1ae73edc627ae10122d4(@mlightcad/data-model@1.16.21)':
+  '@mlightcad/dwg-converter@https://npm.pkg.github.com/download/@mlightcad/dwg-converter/1.16.31/ba8e25691c557f5dcf395e5cf8110c1d1637f234(@mlightcad/data-model@1.16.31(@napi-rs/canvas@1.2.1))':
     dependencies:
-      '@mlightcad/data-model': 1.16.21
+      '@mlightcad/data-model': 1.16.31(@napi-rs/canvas@1.2.1)
     optional: true
 
-  '@mlightcad/geometry-engine@3.16.21(@mlightcad/common@1.16.21)':
+  '@mlightcad/geometry-engine@3.16.31(@mlightcad/common@1.16.31)':
     dependencies:
-      '@mlightcad/common': 1.16.21
+      '@mlightcad/common': 1.16.31
 
-  '@mlightcad/graphic-interface@3.16.21(@mlightcad/common@1.16.21)(@mlightcad/geometry-engine@3.16.21(@mlightcad/common@1.16.21))':
+  '@mlightcad/graphic-interface@3.16.31(@mlightcad/common@1.16.31)(@mlightcad/geometry-engine@3.16.31(@mlightcad/common@1.16.31))':
     dependencies:
-      '@mlightcad/common': 1.16.21
-      '@mlightcad/geometry-engine': 3.16.21(@mlightcad/common@1.16.21)
+      '@mlightcad/common': 1.16.31
+      '@mlightcad/geometry-engine': 3.16.31(@mlightcad/common@1.16.31)
 
-  '@mlightcad/libredwg-converter@3.16.20(@mlightcad/data-model@1.16.21)':
+  '@mlightcad/libredwg-converter@3.16.31(@mlightcad/data-model@1.16.31(@napi-rs/canvas@1.2.1))':
     dependencies:
-      '@mlightcad/data-model': 1.16.21
-      '@mlightcad/libredwg-web': 0.9.11
+      '@mlightcad/data-model': 1.16.31(@napi-rs/canvas@1.2.1)
+      '@mlightcad/libredwg-web': 0.9.16
 
-  '@mlightcad/libredwg-converter@3.16.21(@mlightcad/data-model@1.16.21)':
-    dependencies:
-      '@mlightcad/data-model': 1.16.21
-      '@mlightcad/libredwg-web': 0.9.11
-
-  '@mlightcad/libredwg-web@0.9.10': {}
-
-  '@mlightcad/libredwg-web@0.9.11': {}
+  '@mlightcad/libredwg-web@0.9.16': {}
 
   '@mlightcad/mtext-parser@1.5.8': {}
 
-  '@mlightcad/mtext-renderer@0.13.15(@mlightcad/mtext-parser@1.5.8)(three@0.186.1)':
+  '@mlightcad/mtext-renderer@0.13.19(@mlightcad/mtext-parser@1.5.8)(three@0.186.1)':
     dependencies:
       '@mlightcad/mtext-parser': 1.5.8
       '@mlightcad/shx-parser': 1.4.6
@@ -3641,23 +3709,72 @@ snapshots:
       opentype.js: 2.0.0
       three: 0.186.1
 
-  '@mlightcad/pdf-renderer@1.8.6(@mlightcad/data-model@1.16.21)(@mlightcad/mtext-parser@1.5.8)':
+  '@mlightcad/pdf-renderer@1.9.0(@mlightcad/data-model@1.16.31(@napi-rs/canvas@1.2.1))(@mlightcad/mtext-parser@1.5.8)(@napi-rs/canvas@1.2.1)':
     dependencies:
-      '@mlightcad/data-model': 1.16.21
+      '@mlightcad/data-model': 1.16.31(@napi-rs/canvas@1.2.1)
       '@mlightcad/mtext-parser': 1.5.8
       '@pdf-lib/fontkit': 1.1.1
       pako: 1.0.11
       pdf-lib: 1.17.1
+    optionalDependencies:
+      '@napi-rs/canvas': 1.2.1
 
   '@mlightcad/shx-parser@1.4.6': {}
 
-  '@mlightcad/three-renderer@1.8.6(@mlightcad/data-model@1.16.21)(@mlightcad/mtext-parser@1.5.8)(@mlightcad/mtext-renderer@0.13.15(@mlightcad/mtext-parser@1.5.8)(three@0.186.1))(@velipso/polybool@1.1.1)(three@0.186.1)':
+  '@mlightcad/three-renderer@1.9.0(@mlightcad/data-model@1.16.31(@napi-rs/canvas@1.2.1))(@mlightcad/mtext-parser@1.5.8)(@mlightcad/mtext-renderer@0.13.19(@mlightcad/mtext-parser@1.5.8)(three@0.186.1))(@velipso/polybool@1.1.1)(three@0.186.1)':
     dependencies:
-      '@mlightcad/data-model': 1.16.21
+      '@mlightcad/data-model': 1.16.31(@napi-rs/canvas@1.2.1)
       '@mlightcad/mtext-parser': 1.5.8
-      '@mlightcad/mtext-renderer': 0.13.15(@mlightcad/mtext-parser@1.5.8)(three@0.186.1)
+      '@mlightcad/mtext-renderer': 0.13.19(@mlightcad/mtext-parser@1.5.8)(three@0.186.1)
       '@velipso/polybool': 1.1.1
       three: 0.186.1
+
+  '@napi-rs/canvas-android-arm64@1.2.1':
+    optional: true
+
+  '@napi-rs/canvas-darwin-arm64@1.2.1':
+    optional: true
+
+  '@napi-rs/canvas-darwin-x64@1.2.1':
+    optional: true
+
+  '@napi-rs/canvas-linux-arm-gnueabihf@1.2.1':
+    optional: true
+
+  '@napi-rs/canvas-linux-arm64-gnu@1.2.1':
+    optional: true
+
+  '@napi-rs/canvas-linux-arm64-musl@1.2.1':
+    optional: true
+
+  '@napi-rs/canvas-linux-riscv64-gnu@1.2.1':
+    optional: true
+
+  '@napi-rs/canvas-linux-x64-gnu@1.2.1':
+    optional: true
+
+  '@napi-rs/canvas-linux-x64-musl@1.2.1':
+    optional: true
+
+  '@napi-rs/canvas-win32-arm64-msvc@1.2.1':
+    optional: true
+
+  '@napi-rs/canvas-win32-x64-msvc@1.2.1':
+    optional: true
+
+  '@napi-rs/canvas@1.2.1':
+    optionalDependencies:
+      '@napi-rs/canvas-android-arm64': 1.2.1
+      '@napi-rs/canvas-darwin-arm64': 1.2.1
+      '@napi-rs/canvas-darwin-x64': 1.2.1
+      '@napi-rs/canvas-linux-arm-gnueabihf': 1.2.1
+      '@napi-rs/canvas-linux-arm64-gnu': 1.2.1
+      '@napi-rs/canvas-linux-arm64-musl': 1.2.1
+      '@napi-rs/canvas-linux-riscv64-gnu': 1.2.1
+      '@napi-rs/canvas-linux-x64-gnu': 1.2.1
+      '@napi-rs/canvas-linux-x64-musl': 1.2.1
+      '@napi-rs/canvas-win32-arm64-msvc': 1.2.1
+      '@napi-rs/canvas-win32-x64-msvc': 1.2.1
 
   '@napi-rs/wasm-runtime@1.2.4(@emnapi/core@1.10.0)(@emnapi/runtime@1.10.0)':
     dependencies:
@@ -4250,7 +4367,9 @@ snapshots:
 
   electron-to-chromium@1.5.426: {}
 
-  emf-converter@5.0.14: {}
+  emf-converter@5.0.14(@napi-rs/canvas@1.2.1):
+    optionalDependencies:
+      '@napi-rs/canvas': 1.2.1
 
   emoji-regex@9.2.2: {}
 
